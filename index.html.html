@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stevens Music Foundation — Gqeberha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0d;
+    --bg-soft:#111015;
+    --panel:#161420;
+    --panel-2:#1d1926;
+    --line: rgba(241,237,228,0.10);
+    --gold:#d4a72c;
+    --gold-bright:#f0c64b;
+    --violet:#8354ff;
+    --violet-deep:#3c2569;
+    --cream:#f1ede4;
+    --muted:#9a948c;
+    --danger:#c1432e;
+    --font-display:'Anton', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--cream);
+    font-family:var(--font-body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  h1,h2,h3{font-family:var(--font-display);text-transform:uppercase;letter-spacing:0.5px;margin:0;font-weight:400;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  section{position:relative;padding:96px 0;}
+  .section-label{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .section-label .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);}
+  @media (max-width:720px){ section{padding:64px 0;} }
+
+  /* ---------- MARQUEE (signature element) ---------- */
+  .marquee{
+    position:relative;
+    background:linear-gradient(180deg,#1a1720,#100e14);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+    padding:14px 0;
+  }
+  .marquee::before,.marquee::after{
+    content:"";
+    position:absolute; left:0; right:0; height:1px;
+    background-image: radial-gradient(circle, var(--gold-bright) 1.6px, transparent 1.8px);
+    background-size: 26px 100%;
+    opacity:0.75;
+    animation: bulbchase 1.1s linear infinite;
+  }
+  .marquee::before{ top:3px; }
+  .marquee::after{ bottom:3px; animation-direction:reverse; }
+  @keyframes bulbchase{ from{background-position-x:0;} to{background-position-x:26px;} }
+  .marquee-track{
+    display:flex; white-space:nowrap; width:max-content;
+    font-family:var(--font-mono);
+    font-size:0.82rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--muted);
+    animation: scrollmarquee 26s linear infinite;
+  }
+  .marquee-track span{padding:0 26px; display:inline-flex; align-items:center; gap:26px;}
+  .marquee-track span:after{content:"✦"; color:var(--gold);}
+  @keyframes scrollmarquee{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track, .marquee::before, .marquee::after{animation:none;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:60;
+    background:rgba(11,11,13,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 24px; max-width:1180px; margin:0 auto;}
+  .logo{font-family:var(--font-display); font-size:1.15rem; letter-spacing:0.03em; display:flex; align-items:baseline; gap:8px;}
+  .logo em{font-style:normal; color:var(--gold);}
+  .nav-links{display:flex; gap:28px; font-size:0.86rem; font-weight:600;}
+  .nav-links a{opacity:0.82; text-decoration:none; transition:opacity .15s;}
+  .nav-links a:hover{opacity:1; color:var(--gold-bright);}
+  .nav-cta{
+    background:var(--gold); color:#161018; font-family:var(--font-mono); font-weight:700;
+    font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase;
+    padding:11px 18px; border-radius:2px; text-decoration:none; white-space:nowrap;
+  }
+  .burger{display:none; flex-direction:column; gap:5px; background:none; border:0; cursor:pointer; padding:8px;}
+  .burger span{width:24px; height:2px; background:var(--cream);}
+  .mobile-panel{display:none; flex-direction:column; gap:2px; padding:0 24px 18px;}
+  .mobile-panel a{padding:14px 4px; border-top:1px solid var(--line); text-decoration:none; font-weight:600; font-size:0.95rem;}
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .nav-cta.desktop-only{display:none;}
+    .burger{display:flex;}
+    header.open .mobile-panel{display:flex;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex; align-items:flex-end;
+    padding:0 0 70px;
+    overflow:hidden;
+    background:var(--bg);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:-4%;
+    background:url('https://picsum.photos/1600/1000?random=1') center/cover;
+    animation: heroZoom 22s ease-in-out infinite alternate;
+    z-index:0;
+  }
+  .hero-viz{
+    position:absolute; inset:0; z-index:1;
+    display:flex; align-items:flex-end; justify-content:center;
+    gap:clamp(3px,0.7vw,9px);
+    opacity:0.5;
+    mix-blend-mode:screen;
+    pointer-events:none;
+    -webkit-mask-image:linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.85) 42%, rgba(0,0,0,0.5) 80%, transparent 100%);
+    mask-image:linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.85) 42%, rgba(0,0,0,0.5) 80%, transparent 100%);
+  }
+  .hero-viz .bar{
+    width:clamp(4px,1vw,11px);
+    background:linear-gradient(180deg, var(--gold-bright), var(--violet) 140%);
+    border-radius:2px 2px 0 0;
+    transform-origin:bottom;
+    animation:eqPulse 2.6s ease-in-out infinite;
+  }
+  @keyframes eqPulse{
+    0%, 100%{ transform:scaleY(var(--h-min,0.22)); }
+    50%{ transform:scaleY(var(--h-max,1)); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-viz .bar{ animation:none; transform:scaleY(0.5); }
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(11,11,13,0.55) 0%, rgba(11,11,13,0.5) 30%, rgba(11,11,13,0.55) 55%, rgba(11,11,13,0.95) 100%),
+      radial-gradient(130% 90% at 50% -10%, rgba(60,37,105,0.4) 0%, rgba(11,11,13,0) 62%);
+    z-index:2;
+  }
+  @keyframes heroZoom{ from{transform:scale(1);} to{transform:scale(1.09);} }
+  @media (prefers-reduced-motion: reduce){ .hero::before{animation:none;} }
+  .hero-inner{max-width:1180px; margin:0 auto; padding:0 24px; width:100%; position:relative; z-index:3;}
+  .hero-tag{font-family:var(--font-mono); font-size:0.78rem; letter-spacing:0.24em; color:var(--gold-bright); text-transform:uppercase; margin-bottom:18px; display:block;}
+  .hero h1{
+    font-size:clamp(2.6rem, 7.2vw, 5.6rem);
+    line-height:0.96;
+    max-width:920px;
+    text-transform:none;
+  }
+  .hero h1 .accent{color:var(--gold-bright);}
+  .hero p{
+    max-width:520px; margin:22px 0 34px; color:var(--muted); font-size:1.05rem;
+  }
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:15px 26px; border-radius:2px; text-decoration:none;
+    font-weight:700; font-size:0.92rem; letter-spacing:0.01em;
+    border:1px solid transparent; cursor:pointer;
+  }
+  .btn-gold{background:var(--gold); color:#171019;}
+  .btn-gold:hover{background:var(--gold-bright);}
+  .btn-outline{border-color:rgba(241,237,228,0.35); color:var(--cream); background:transparent;}
+  .btn-outline:hover{border-color:var(--cream);}
+
+  /* ---------- STORY ---------- */
+  .story-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:56px; align-items:center;}
+  @media (max-width:860px){ .story-grid{grid-template-columns:1fr; gap:36px;} }
+  .story-photo{
+    position:relative; aspect-ratio:4/5; border-radius:2px; overflow:hidden;
+    background:linear-gradient(160deg, var(--violet-deep), #151020);
+  }
+  .story-photo img{width:100%; height:100%; object-fit:cover; opacity:0.92; mix-blend-mode:luminosity; transition:mix-blend-mode .3s, opacity .3s;}
+  .story-photo:hover img{mix-blend-mode:normal; opacity:1;}
+  .story-photo .cap{
+    position:absolute; left:0; right:0; bottom:0; padding:16px 18px;
+    background:linear-gradient(0deg, rgba(0,0,0,0.75), transparent);
+    font-family:var(--font-mono); font-size:0.74rem; letter-spacing:0.08em; text-transform:uppercase;
+  }
+  .founders-row{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:24px;}
+  @media (max-width:560px){.founders-row{grid-template-columns:1fr;}}
+  h2.big{font-size:clamp(1.9rem,4vw,2.9rem); margin-bottom:20px;}
+  .story-body p{color:#cfc9bd; margin:0 0 16px;}
+  .quote{
+    border-left:2px solid var(--gold); padding-left:18px; margin:26px 0;
+    font-family:var(--font-display); font-size:1.3rem; text-transform:none; letter-spacing:0.2px; color:var(--gold-bright);
+  }
+
+  /* ---------- AWARDS ---------- */
+  .awards{background:var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .awards-head{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:42px;}
+  .edition-tag{font-family:var(--font-mono); color:var(--gold); font-size:0.85rem;}
+
+  .archive-filters{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px;}
+  .filter-chip{
+    font-family:var(--font-mono); font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em;
+    padding:9px 14px; border:1px solid var(--line); border-radius:2px; background:transparent; color:var(--muted); cursor:pointer;
+  }
+  .filter-chip.active, .filter-chip:hover{border-color:var(--gold); color:var(--gold-bright);}
+
+  .archive-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  @media (max-width:900px){.archive-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.archive-grid{grid-template-columns:1fr;}}
+  .win-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:2px; overflow:hidden;
+    display:none;
+  }
+  .win-card.show{display:block;}
+  .win-photo{aspect-ratio:1/1; overflow:hidden; position:relative;}
+  .win-photo img{width:100%; height:100%; object-fit:cover; filter:grayscale(0.25);}
+  .win-photo .year{
+    position:absolute; top:10px; left:10px; background:rgba(11,11,13,0.75);
+    font-family:var(--font-mono); font-size:0.7rem; padding:4px 8px; letter-spacing:0.06em;
+  }
+  .win-body{padding:16px 18px 18px;}
+  .win-cat{font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold);}
+  .win-name{font-size:1.05rem; margin:6px 0 4px; font-weight:700;}
+  .win-track{color:var(--muted); font-size:0.88rem; text-decoration:none; border-bottom:1px dotted var(--muted); display:inline-block;}
+  .win-track:hover{color:var(--gold-bright); border-color:var(--gold-bright);}
+
+  /* countdown */
+  .hype{margin-top:64px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;}
+  @media (max-width:860px){.hype{grid-template-columns:1fr;}}
+  .clock-board{
+    background:#0d0c11; border:1px solid var(--line); border-radius:3px; padding:26px;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:10px; text-align:center;
+  }
+  .clock-cell{background:var(--panel-2); padding:16px 6px; border-radius:2px;}
+  .clock-num{font-family:var(--font-mono); font-weight:700; font-size:clamp(1.6rem,4vw,2.4rem); color:var(--gold-bright);}
+  .clock-lbl{font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin-top:6px;}
+  .venue-card{background:var(--panel); border:1px solid var(--line); border-radius:2px; overflow:hidden;}
+  .venue-map{aspect-ratio:16/9; filter:grayscale(0.3) invert(0.92) contrast(0.9);}
+  .venue-info{padding:20px;}
+  .venue-info h3{font-size:1.2rem; margin-bottom:8px;}
+  .venue-info p{color:var(--muted); margin:0 0 16px; font-size:0.92rem;}
+
+  .sticky-tickets{
+    position:fixed; left:0; right:0; bottom:0; z-index:70;
+    background:var(--gold); color:#171019;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 20px; font-weight:700;
+    box-shadow:0 -8px 24px rgba(0,0,0,0.35);
+    transform:translateY(100%); transition:transform .3s ease;
+  }
+  .sticky-tickets.show{transform:translateY(0);}
+  .sticky-tickets span{font-size:0.86rem;}
+  .sticky-tickets a{background:#171019; color:var(--gold-bright); padding:10px 16px; border-radius:2px; text-decoration:none; font-family:var(--font-mono); font-size:0.78rem; letter-spacing:0.05em;}
+  @media (min-width:861px){ .sticky-tickets{display:none;} }
+
+  /* ---------- SUBMISSION ---------- */
+  .warn-banner{
+    background:repeating-linear-gradient(135deg, var(--danger), var(--danger) 12px, #8f2e1f 12px, #8f2e1f 24px);
+    color:#fff; padding:16px 20px; border-radius:2px; font-weight:700; font-size:0.92rem;
+    display:flex; gap:12px; align-items:flex-start; margin-bottom:36px;
+  }
+  .warn-banner .x{font-family:var(--font-mono); font-size:1.3rem; line-height:1;}
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  @media (max-width:700px){.form-grid{grid-template-columns:1fr;}}
+  .field{display:flex; flex-direction:column; gap:8px;}
+  .field.full{grid-column:1/-1;}
+  .field label{font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted);}
+  .field input, .field select{
+    background:var(--panel); border:1px solid var(--line); color:var(--cream);
+    padding:14px 14px; border-radius:2px; font-family:var(--font-body); font-size:0.95rem;
+  }
+  .field input:focus, .field select:focus{outline:2px solid var(--gold); outline-offset:1px; border-color:var(--gold);}
+  .field small{color:var(--muted); font-size:0.76rem;}
+  .field small.err{color:#ff8a73; display:none;}
+  .field.invalid input{border-color:var(--danger);}
+  .field.invalid small.err{display:block;}
+  .submit-note{margin-top:26px; color:var(--muted); font-size:0.88rem;}
+  #submitMsg{margin-top:16px; font-family:var(--font-mono); font-size:0.85rem; color:var(--gold-bright); display:none;}
+
+  /* ---------- PARTNER ---------- */
+  .partner{background:var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin:36px 0 56px;}
+  @media (max-width:700px){.stat-row{grid-template-columns:1fr;}}
+  .stat{border-top:1px solid var(--gold); padding-top:14px;}
+  .stat b{font-family:var(--font-display); font-size:2.2rem; display:block; color:var(--gold-bright);}
+  .stat span{color:var(--muted); font-size:0.85rem;}
+  .tier-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  @media (max-width:960px){.tier-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.tier-grid{grid-template-columns:1fr;}}
+  .tier{background:var(--panel); border:1px solid var(--line); border-radius:2px; padding:26px 22px; display:flex; flex-direction:column; gap:12px;}
+  .tier.featured{border-color:var(--gold); background:linear-gradient(160deg, var(--panel-2), var(--panel));}
+  .tier .tag{font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--violet);}
+  .tier.featured .tag{color:var(--gold);}
+  .tier h3{font-size:1.15rem; text-transform:none; font-family:var(--font-body); font-weight:800;}
+  .tier p{color:var(--muted); font-size:0.88rem; margin:0; flex:1;}
+
+  .inquiry{margin-top:56px; display:grid; grid-template-columns:1fr 1fr; gap:40px;}
+  @media (max-width:860px){.inquiry{grid-template-columns:1fr;}}
+  .inquiry-copy p{color:#cfc9bd;}
+
+  /* ---------- GALLERY ---------- */
+  .masonry{column-count:3; column-gap:14px;}
+  @media (max-width:860px){.masonry{column-count:2;}}
+  @media (max-width:520px){.masonry{column-count:1;}}
+  .masonry img{width:100%; margin-bottom:14px; border-radius:2px; cursor:zoom-in; transition:transform .2s;}
+  .masonry img:hover{transform:scale(1.015);}
+  .lightbox{
+    position:fixed; inset:0; background:rgba(6,6,8,0.94); z-index:100;
+    display:none; align-items:center; justify-content:center; padding:30px;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox img{max-height:88vh; max-width:92vw; border-radius:2px;}
+  .lightbox-close{position:absolute; top:22px; right:26px; background:none; border:0; color:var(--cream); font-size:2rem; cursor:pointer;}
+
+  .video-wall{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:44px;}
+  @media (max-width:860px){.video-wall{grid-template-columns:1fr;}}
+  .video-slot{aspect-ratio:16/9; background:#000; border-radius:2px; overflow:hidden; border:1px solid var(--line); position:relative; cursor:pointer;}
+  .video-slot iframe{width:100%; height:100%; border:0;}
+  .video-slot .play-btn{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:56px; height:56px; border-radius:50%; background:rgba(212,167,44,0.92); color:#171019;
+    display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+  }
+
+  footer{padding:56px 0 40px; border-top:1px solid var(--line);}
+  .foot-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px; align-items:flex-start;}
+  .foot-links{display:flex; gap:22px; font-size:0.88rem;}
+  .foot-links a{text-decoration:none; opacity:0.8;}
+  .foot-links a:hover{opacity:1; color:var(--gold-bright);}
+  .foot-bottom{margin-top:40px; color:var(--muted); font-size:0.78rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+  .skip-link{position:absolute; left:-999px; top:0; background:var(--gold); color:#171019; padding:10px 16px; z-index:200;}
+  .skip-link:focus{left:16px; top:16px;}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header id="siteHeader">
+  <nav class="nav">
+    <a href="#home" class="logo">STEVENS <em>MUSIC</em> FOUNDATION</a>
+    <div class="nav-links">
+      <a href="#story">Our Story</a>
+      <a href="#awards">PE Hip Hop Awards</a>
+      <a href="#submit">Submit Music</a>
+      <a href="#partner">Partner With Us</a>
+      <a href="#gallery">Gallery</a>
+    </div>
+    <a href="#awards" class="nav-cta desktop-only">Get Tickets</a>
+    <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-panel" id="mobilePanel">
+    <a href="#story">Our Story</a>
+    <a href="#awards">PE Hip Hop Awards</a>
+    <a href="#submit">Submit Music</a>
+    <a href="#partner">Partner With Us</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#awards" style="color:var(--gold-bright);">Get Tickets →</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-viz" id="heroViz" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <span class="hero-tag">Gqeberha · Home of the PE Hip Hop Awards</span>
+      <h1>This is Gqeberha's sound —<br>and we're taking it <span class="accent">national.</span></h1>
+      <p>The Stevens Music Foundation turns block-level talent into headline acts — through the PE Hip Hop Awards, artist development, and partnerships that put real money behind real culture.</p>
+      <div class="hero-actions">
+        <a href="#awards" class="btn btn-gold">Get Tickets — Next Awards Night</a>
+        <a href="#submit" class="btn btn-outline">Submit Your Music</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>Best Lyricist</span><span>Best Producer</span><span>Best Newcomer</span><span>Best Live Act</span><span>Album of the Year</span><span>Best Collaboration</span>
+      <span>Best Lyricist</span><span>Best Producer</span><span>Best Newcomer</span><span>Best Live Act</span><span>Album of the Year</span><span>Best Collaboration</span>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <section id="story">
+    <div class="wrap">
+      <div class="section-label"><span class="dot"></span><span class="eyebrow">The Founders</span></div>
+      <h2 class="big">From the Die Movement<br>to a structured foundation.</h2>
+
+      <div class="story-grid">
+        <div>
+          <div class="founders-row">
+            <div class="story-photo">
+              <img src="https://picsum.photos/500/625?random=2" alt="Portrait of Sherano Stevens">
+              <div class="cap">Sherano Stevens — Co‑Founder</div>
+            </div>
+            <div class="story-photo">
+              <img src="https://picsum.photos/500/625?random=3" alt="Portrait of Chezzy Syce">
+              <div class="cap">Chezzy Syce — Co‑Founder</div>
+            </div>
+          </div>
+        </div>
+        <div class="story-body">
+          <p>It started as a WhatsApp group and a Friday-night cypher. <strong>Die Movement</strong> was never meant to be a business — it was a way for Sherano Stevens and Chezzy Syce to give Gqeberha's rappers, producers and singers a room where their work was taken seriously.</p>
+          <p class="quote">"We weren't chasing an audience. We were building a home for the artists nobody else was signing."</p>
+          <p>As the crowds outgrew garages and community halls, the pair formalised the work into the Stevens Music Foundation — a non-profit built to run one flagship platform, the PE Hip Hop Awards, and to open doors to funding, mentorship and industry contacts that the scene had never had access to before.</p>
+          <p>Today the foundation works with independent artists, local venues, and corporate partners across the Eastern Cape, with a single mandate: keep the culture independent, but give it the infrastructure it deserves.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section class="awards" id="awards">
+    <div class="wrap">
+      <div class="awards-head">
+        <div>
+          <div class="section-label"><span class="dot"></span><span class="eyebrow">PE Hip Hop Awards</span></div>
+          <h2 class="big">The archive & the hype.</h2>
+        </div>
+        <span class="edition-tag">Edition No. 07 — Nominations Open</span>
+      </div>
+
+      <div class="archive-filters" id="filters">
+        <button class="filter-chip active" data-cat="all">All Categories</button>
+        <button class="filter-chip" data-cat="lyricist">Best Lyricist</button>
+        <button class="filter-chip" data-cat="producer">Best Producer</button>
+        <button class="filter-chip" data-cat="newcomer">Best Newcomer</button>
+      </div>
+
+      <div class="archive-grid" id="archiveGrid">
+        <div class="win-card show" data-cat="lyricist">
+          <div class="win-photo"><span class="year">2025</span><img src="https://picsum.photos/500/500?random=4" alt="Winning artist portrait"></div>
+          <div class="win-body"><div class="win-cat">Best Lyricist</div><div class="win-name">Kabelo "Verse" Ndlovu</div><a class="win-track" href="#">Listen to the winning track ↗</a></div>
+        </div>
+        <div class="win-card show" data-cat="producer">
+          <div class="win-photo"><span class="year">2025</span><img src="https://picsum.photos/500/500?random=5" alt="Winning producer portrait"></div>
+          <div class="win-body"><div class="win-cat">Best Producer</div><div class="win-name">DJ Lungz</div><a class="win-track" href="#">Listen to the winning track ↗</a></div>
+        </div>
+        <div class="win-card show" data-cat="newcomer">
+          <div class="win-photo"><span class="year">2025</span><img src="https://picsum.photos/500/500?random=6" alt="Winning newcomer portrait"></div>
+          <div class="win-body"><div class="win-cat">Best Newcomer</div><div class="win-name">Zee Millz</div><a class="win-track" href="#">Listen to the winning track ↗</a></div>
+        </div>
+        <div class="win-card show" data-cat="lyricist">
+          <div class="win-photo"><span class="year">2024</span><img src="https://picsum.photos/500/500?random=7" alt="Winning artist portrait"></div>
+          <div class="win-body"><div class="win-cat">Best Lyricist</div><div class="win-name">Thando Blaze</div><a class="win-track" href="#">Listen to the winning track ↗</a></div>
+        </div>
+        <div class="win-card show" data-cat="producer">
+          <div class="win-photo"><span class="year">2024</span><img src="https://picsum.photos/500/500?random=8" alt="Winning producer portrait"></div>
+          <div class="win-body"><div class="win-cat">Best Producer</div><div class="win-name">Mo Beats</div><a class="win-track" href="#">Listen to the winning track ↗</a></div>
+        </div>
+        <div class="win-card show" data-cat="newcomer">
+          <div class="win-photo"><span class="year">2024</span><img src="https://picsum.photos/500/500?random=9" alt="Winning newcomer portrait"></div>
+          <div class="win-body"><div class="win-cat">Best Newcomer</div><div class="win-name">Ré Naledi</div><a class="win-track" href="#">Listen to the winning track ↗</a></div>
+        </div>
+      </div>
+
+      <div class="hype">
+        <div class="clock-board" aria-live="polite">
+          <div class="clock-cell"><div class="clock-num" id="cdDays">00</div><div class="clock-lbl">Days</div></div>
+          <div class="clock-cell"><div class="clock-num" id="cdHours">00</div><div class="clock-lbl">Hours</div></div>
+          <div class="clock-cell"><div class="clock-num" id="cdMins">00</div><div class="clock-lbl">Minutes</div></div>
+          <div class="clock-cell"><div class="clock-num" id="cdSecs">00</div><div class="clock-lbl">Seconds</div></div>
+        </div>
+        <div class="venue-card">
+          <div class="venue-map" style="display:flex; align-items:center; justify-content:center; background:linear-gradient(160deg,#1d1926,#0d0c11); color:var(--muted); font-family:var(--font-mono); font-size:0.78rem; letter-spacing:0.08em; text-align:center; padding:20px;">
+            SAVOY THEATRE<br>GQEBERHA, EASTERN CAPE
+          </div>
+          <div class="venue-info">
+            <h3>Savoy Theatre, Gqeberha</h3>
+            <p>Doors 18:30 · Red carpet 19:00 · Awards 20:00</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Savoy+Theatre+Gqeberha" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%; justify-content:center; margin-bottom:10px;">Get Directions</a>
+            <a href="#" class="btn btn-gold" style="width:100%; justify-content:center;">Get Tickets on Computicket</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBMISSION -->
+  <section id="submit">
+    <div class="wrap">
+      <div class="section-label"><span class="dot"></span><span class="eyebrow">Artist Submissions</span></div>
+      <h2 class="big">Submit for nomination.</h2>
+
+      <div class="warn-banner">
+        <span class="x">⚠</span>
+        <span>We do not accept MP3 or WAV attachments. Submissions with raw audio files will be automatically disqualified — link your track from a streaming platform instead.</span>
+      </div>
+
+      <form id="submitForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="artistName">Full name</label>
+            <input type="text" id="artistName" required>
+          </div>
+          <div class="field">
+            <label for="stageName">Stage name</label>
+            <input type="text" id="stageName" required>
+          </div>
+          <div class="field">
+            <label for="whatsapp">Mobile / WhatsApp number</label>
+            <input type="tel" id="whatsapp" placeholder="+27 ..." required>
+          </div>
+          <div class="field">
+            <label for="trackTitle">Track title</label>
+            <input type="text" id="trackTitle" required>
+          </div>
+          <div class="field full">
+            <label for="trackUrl">Track URL (Spotify, YouTube, Audiomack or Apple Music only)</label>
+            <input type="url" id="trackUrl" placeholder="https://open.spotify.com/track/..." required>
+            <small>Paste a direct link to your track — no file uploads accepted.</small>
+            <small class="err">That doesn't look like a Spotify, YouTube, Audiomack or Apple Music link.</small>
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category">
+              <option>Best Lyricist</option>
+              <option>Best Producer</option>
+              <option>Best Newcomer</option>
+              <option>Best Live Act</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-gold" style="margin-top:26px;">Submit Entry</button>
+        <p class="submit-note">Entries close two weeks before each awards night. You'll get a WhatsApp confirmation once your submission is received.</p>
+        <p id="submitMsg">✓ Submission received — check WhatsApp for confirmation.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- PARTNER -->
+  <section class="partner" id="partner">
+    <div class="wrap">
+      <div class="section-label"><span class="dot"></span><span class="eyebrow">Partner With Us</span></div>
+      <h2 class="big">Reach the Eastern Cape's<br>most engaged music audience.</h2>
+
+      <div class="stat-row">
+        <div class="stat"><b>45,000+</b><span>Engaged youth and music fans across the Eastern Cape</span></div>
+        <div class="stat"><b>07</b><span>Editions of the PE Hip Hop Awards delivered</span></div>
+        <div class="stat"><b>120+</b><span>Independent artists developed and platformed to date</span></div>
+      </div>
+
+      <div class="tier-grid">
+        <div class="tier">
+          <span class="tag">Tier 01</span>
+          <h3>Event Sponsorship</h3>
+          <p>Brand presence at the awards night — from the red carpet to the stage backdrop.</p>
+        </div>
+        <div class="tier featured">
+          <span class="tag">Tier 02</span>
+          <h3>Category Naming Rights</h3>
+          <p>Put your brand on a category — e.g. "Best Producer, presented by [Your Brand]."</p>
+        </div>
+        <div class="tier">
+          <span class="tag">Tier 03</span>
+          <h3>Digital Media Partnership</h3>
+          <p>Co-branded content across our socials, livestream, and recap videos.</p>
+        </div>
+        <div class="tier">
+          <span class="tag">Tier 04</span>
+          <h3>Community Workshops</h3>
+          <p>Fund studio-skills and business workshops for upcoming artists year-round.</p>
+        </div>
+      </div>
+
+      <div class="inquiry">
+        <div class="inquiry-copy">
+          <h3 style="font-family:var(--font-body); text-transform:none; font-size:1.3rem; font-weight:800; margin-bottom:12px;">Tell us about your brand.</h3>
+          <p>Send us your company details and what you're hoping to achieve — our partnerships team replies within two business days.</p>
+        </div>
+        <form>
+          <div class="field" style="margin-bottom:16px;">
+            <label for="coName">Company name</label>
+            <input type="text" id="coName">
+          </div>
+          <div class="field" style="margin-bottom:16px;">
+            <label for="budget">Budget range (optional)</label>
+            <input type="text" id="budget" placeholder="e.g. R20,000 – R50,000">
+          </div>
+          <div class="field" style="margin-bottom:20px;">
+            <label for="idea">Collaboration idea</label>
+            <input type="text" id="idea" placeholder="Tell us what you have in mind">
+          </div>
+          <button type="submit" class="btn btn-gold">Send Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-label"><span class="dot"></span><span class="eyebrow">Showcase</span></div>
+      <h2 class="big">Straight off the red carpet.</h2>
+
+      <div class="masonry" id="masonry">
+        <img src="https://picsum.photos/600/800?random=10" alt="Concert crowd">
+        <img src="https://picsum.photos/600/450?random=11" alt="Performer on stage">
+        <img src="https://picsum.photos/600/700?random=12" alt="Live band performance">
+        <img src="https://picsum.photos/600/500?random=13" alt="DJ performing">
+        <img src="https://picsum.photos/600/750?random=14" alt="Crowd at award show">
+        <img src="https://picsum.photos/600/600?random=15" alt="Producer at mixing desk">
+      </div>
+
+      <div class="video-wall">
+        <div class="video-slot" data-embed="dQw4w9WgXcQ" role="button" tabindex="0" aria-label="Play awards recap 1">
+          <img src="https://picsum.photos/500/281?random=20" alt="" style="width:100%;height:100%;object-fit:cover;opacity:0.6;">
+          <span class="play-btn">▶</span>
+        </div>
+        <div class="video-slot" data-embed="dQw4w9WgXcQ" role="button" tabindex="0" aria-label="Play awards recap 2">
+          <img src="https://picsum.photos/500/281?random=21" alt="" style="width:100%;height:100%;object-fit:cover;opacity:0.6;">
+          <span class="play-btn">▶</span>
+        </div>
+        <div class="video-slot" data-embed="dQw4w9WgXcQ" role="button" tabindex="0" aria-label="Play awards recap 3">
+          <img src="https://picsum.photos/500/281?random=22" alt="" style="width:100%;height:100%;object-fit:cover;opacity:0.6;">
+          <span class="play-btn">▶</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="margin-bottom:10px;">STEVENS <em>MUSIC</em> FOUNDATION</div>
+        <p style="color:var(--muted); max-width:340px; font-size:0.88rem;">Gqeberha, Eastern Cape · Home of the PE Hip Hop Awards.</p>
+      </div>
+      <div class="foot-links">
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">YouTube</a>
+        <a href="#">WhatsApp</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Stevens Music Foundation. All rights reserved.</span>
+      <span>Demo site — content shown is placeholder for design purposes.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<div class="sticky-tickets" id="stickyTickets">
+  <span>PE Hip Hop Awards · Ed. 07</span>
+  <a href="#awards">Get Tickets</a>
+</div>
+
+<script>
+  // Hero equalizer visual
+  const heroViz = document.getElementById('heroViz');
+  if (heroViz) {
+    const barCount = window.innerWidth < 640 ? 26 : 48;
+    for (let i = 0; i < barCount; i++) {
+      const bar = document.createElement('div');
+      bar.className = 'bar';
+      const hMin = (0.12 + Math.random() * 0.18).toFixed(2);
+      const hMax = (0.55 + Math.random() * 0.45).toFixed(2);
+      const dur = (1.8 + Math.random() * 1.8).toFixed(2);
+      const delay = (Math.random() * -3).toFixed(2);
+      bar.style.setProperty('--h-min', hMin);
+      bar.style.setProperty('--h-max', hMax);
+      bar.style.height = '260px';
+      bar.style.animationDuration = dur + 's';
+      bar.style.animationDelay = delay + 's';
+      heroViz.appendChild(bar);
+    }
+  }
+
+  // Mobile nav
+  const burger = document.getElementById('burgerBtn');
+  const header = document.getElementById('siteHeader');
+  burger.addEventListener('click', () => {
+    const isOpen = header.classList.toggle('open');
+    burger.setAttribute('aria-expanded', isOpen);
+  });
+  document.querySelectorAll('.mobile-panel a').forEach(a => a.addEventListener('click', () => header.classList.remove('open')));
+
+  // Countdown to next event
+  const target = new Date('2026-12-06T20:00:00+02:00').getTime();
+  function tick(){
+    const now = Date.now();
+    let diff = Math.max(0, target - now);
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    const pad = n => String(n).padStart(2,'0');
+    document.getElementById('cdDays').textContent = pad(d);
+    document.getElementById('cdHours').textContent = pad(h);
+    document.getElementById('cdMins').textContent = pad(m);
+    document.getElementById('cdSecs').textContent = pad(s);
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Archive filters
+  document.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const cat = chip.dataset.cat;
+      document.querySelectorAll('.win-card').forEach(card => {
+        card.classList.toggle('show', cat === 'all' || card.dataset.cat === cat);
+      });
+    });
+  });
+
+  // URL validation for submission form
+  const urlPatterns = [/open\.spotify\.com/i, /youtube\.com|youtu\.be/i, /audiomack\.com/i, /music\.apple\.com/i];
+  const trackUrlField = document.getElementById('trackUrl');
+  const form = document.getElementById('submitForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = trackUrlField.value.trim();
+    const valid = urlPatterns.some(rx => rx.test(val));
+    const fieldWrap = trackUrlField.closest('.field');
+    fieldWrap.classList.toggle('invalid', !valid);
+    if (!valid) { trackUrlField.focus(); return; }
+    document.getElementById('submitMsg').style.display = 'block';
+    form.reset();
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('#masonry img').forEach(img => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('open');
+    });
+  });
+  document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+
+  // Click-to-load video embeds
+  document.querySelectorAll('.video-slot[data-embed]').forEach(slot => {
+    const load = () => {
+      const id = slot.dataset.embed;
+      slot.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" title="Recap video" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+    };
+    slot.addEventListener('click', load);
+    slot.addEventListener('keypress', e => { if (e.key === 'Enter') load(); });
+  });
+
+  // Sticky ticket bar on mobile after scrolling past hero
+  const sticky = document.getElementById('stickyTickets');
+  const heroEl = document.getElementById('home');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => sticky.classList.toggle('show', !entry.isIntersecting));
+  }, { threshold: 0 });
+  io.observe(heroEl);
+</script>
+
+</body>
+</html>
